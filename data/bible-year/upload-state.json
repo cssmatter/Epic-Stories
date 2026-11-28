@@ -141,7 +141,8 @@
     "youtube_short": {
       "pending": false,
       "id": "jNKkOWF71Uw",
-      "url": "https://youtu.be/jNKkOWF71Uw"
+      "url": "https://youtu.be/jNKkOWF71Uw",
+      "comment_warning": "Comments unavailable with current channel permissions; links remain in description."
     }
   }
 }
