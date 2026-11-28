@@ -136,5 +136,10 @@
       "url": "https://www.instagram.com/reel/DgQqKsyJPww/",
       "comment_warning": "Comment permission unavailable; download links remain in the caption."
     }
+  },
+  "day-008": {
+    "youtube_short": {
+      "pending": true
+    }
   }
 }
