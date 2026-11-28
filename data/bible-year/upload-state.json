@@ -147,7 +147,8 @@
     "youtube_long": {
       "pending": false,
       "id": "0wHF5WWSUU4",
-      "url": "https://youtu.be/0wHF5WWSUU4"
+      "url": "https://youtu.be/0wHF5WWSUU4",
+      "comment_warning": "Comments unavailable with current channel permissions; links remain in description."
     }
   }
 }
