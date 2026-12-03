@@ -223,7 +223,9 @@
       "comment_warning": "Comments unavailable with current channel permissions; links remain in description."
     },
     "youtube_long": {
-      "pending": true
+      "pending": false,
+      "id": "GZzzSmyQ8ds",
+      "url": "https://youtu.be/GZzzSmyQ8ds"
     }
   }
 }
