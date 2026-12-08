@@ -314,7 +314,8 @@
     "youtube_short": {
       "pending": false,
       "id": "7bzBVr-x8Yo",
-      "url": "https://youtu.be/7bzBVr-x8Yo"
+      "url": "https://youtu.be/7bzBVr-x8Yo",
+      "comment_warning": "Comments unavailable with current channel permissions; links remain in description."
     }
   }
 }
