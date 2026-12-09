@@ -1,0 +1,51 @@
+name: Bible Study - Generated Art Sample Reel
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts/bible_instagram
+            scripts/bible_pilot
+            data/bible-instagram
+            youtube_uploader.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests google-auth-oauthlib google-auth-httplib2 google-api-python-client
+      - name: Download generated sample
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download bible-instagram-v2-sample --pattern sample-reel.mp4
+      - name: Restore existing channel credentials
+        env:
+          CLIENT_SECRETS: ${{ secrets.CLIENT_SECRETS_JSON }}
+          CHANNEL_TOKEN: ${{ secrets.GODISGREATEST_TOKEN_PICKLE_BASE64 }}
+        run: |
+          python - <<'PY'
+          import os,base64,pathlib
+          pathlib.Path('client_secrets.json').write_text(os.environ['CLIENT_SECRETS'])
+          pathlib.Path('token_godisgreatest.pickle').write_bytes(base64.b64decode(os.environ['CHANNEL_TOKEN']))
+          PY
+      - name: Publish Instagram and YouTube
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN_GODISGREATEST }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID_GODISGREATEST }}
+        run: python scripts/bible_instagram/publish_sample_reel.py
+      - name: Upload result record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bible-instagram-v2-sample-result
+          path: data/bible-instagram/v2-sample-upload.json
+          if-no-files-found: ignore
+      - name: Remove credentials
+        if: always()
+        run: rm -f client_secrets.json token_godisgreatest.pickle
