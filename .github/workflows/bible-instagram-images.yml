@@ -1,0 +1,50 @@
+name: Bible Study - Instagram Quote Images
+on:
+  schedule:
+    - cron: '5 * * * *'
+  workflow_dispatch:
+    inputs:
+      index:
+        description: 'Post number 1-100; blank selects current US Eastern slot'
+        type: string
+      publish:
+        description: 'Publish selected image to Instagram'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: bible-instagram-images
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts/bible_instagram
+            data/bible-instagram
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Select US Eastern slot
+        id: select
+        env:
+          POST_INDEX: ${{ inputs.index }}
+        run: python scripts/bible_instagram/publish.py --select-only ${POST_INDEX:+--index "$POST_INDEX"}
+      - name: Install uploader
+        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        run: pip install requests==2.32.5
+      - name: Publish finished image
+        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          POST_INDEX: ${{ steps.select.outputs.index }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN_GODISGREATEST }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID_GODISGREATEST }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python scripts/bible_instagram/publish.py --index "$POST_INDEX"
