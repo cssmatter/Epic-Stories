@@ -42,6 +42,9 @@ jobs:
       - name: Install renderer and uploaders
         if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
         run: pip install pillow qrcode edge-tts requests google-auth-oauthlib google-auth-httplib2 google-api-python-client
+      - name: Install FFmpeg
+        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
       - name: Render finished art as vertical reel
         if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
         env:
