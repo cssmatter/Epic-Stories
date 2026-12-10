@@ -7,7 +7,10 @@ from pathlib import Path
 from rapidocr import RapidOCR
 
 ROOT = Path(__file__).resolve().parents[2]
-POSTS = json.loads((ROOT / 'data/bible-instagram/manifest.json').read_text(encoding='utf-8'))
+manifest = ROOT / 'data/bible-instagram/manifest-v2.json'
+if not manifest.exists():
+    manifest = ROOT / 'data/bible-instagram/manifest.json'
+POSTS = json.loads(manifest.read_text(encoding='utf-8'))
 ART = ROOT / 'assets/bible-instagram/generated-v2'
 
 

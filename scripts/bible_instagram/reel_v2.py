@@ -1,0 +1,193 @@
+"""Render and publish the 100 native-lettering quote artworks as daily Reels/Shorts."""
+import argparse
+import asyncio
+import base64
+import datetime as dt
+import io
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+MANIFEST = ROOT / 'data/bible-instagram/manifest-v2.json'
+STATE = ROOT / 'data/bible-instagram/v2-reel-upload-state.json'
+OUT = ROOT / 'output/bible-instagram-v2/daily'
+APP = ROOT / 'assets/bible-year/app.png'
+HOURS = (8, 11, 14, 17, 20)
+START = dt.date(2026, 12, 10)
+RELEASE = 'bible-instagram-v2-reels'
+IOS = 'https://apps.apple.com/app/id6770936148'
+ANDROID = 'https://play.google.com/store/apps/details?id=com.cssmatter.biblestudylibrary'
+
+
+def selected_index(now):
+    local = now.astimezone(ZoneInfo('America/New_York'))
+    if local.hour not in HOURS:
+        return None
+    index = 1 + (local.date() - START).days * 5 + HOURS.index(local.hour)
+    return index if 1 <= index <= 100 else None
+
+
+def run(*args):
+    subprocess.run(args, check=True)
+
+
+def duration(path):
+    result = subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries',
+                                      'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', str(path)])
+    return float(result)
+
+
+def font(size):
+    from PIL import ImageFont
+    for path in ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+                 'C:/Windows/Fonts/arial.ttf'):
+        if Path(path).exists():
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
+
+
+def make_frames(index):
+    from PIL import Image, ImageDraw, ImageFilter
+    import qrcode
+
+    image = Image.open(ROOT / f'assets/bible-instagram/finished-v2/{index:03}.jpg').convert('RGB')
+    canvas = Image.new('RGB', (1080, 1920), '#f5f1e9')
+    background = image.resize((1080, 1920)).filter(ImageFilter.GaussianBlur(75))
+    canvas.paste(background, (0, 0))
+    canvas.paste(image.resize((1080, 1350)), (0, 225))
+    canvas.save(OUT / 'art.jpg', quality=93)
+
+    cta = Image.new('RGB', (1080, 1920), '#f5f1e9')
+    draw = ImageDraw.Draw(cta)
+    draw.text((540, 190), 'Continue your Bible study', font=font(56),
+              fill='#3b302a', anchor='mm')
+    draw.text((540, 280), 'Scan to download the app', font=font(38),
+              fill='#5a4d41', anchor='mm')
+    icon = Image.open(APP).convert('RGBA').resize((190, 190))
+    cta.paste(icon, (445, 355), icon)
+    for name, url, x in (('iOS', IOS, 65), ('Android', ANDROID, 575)):
+        qr = qrcode.QRCode(border=4, box_size=11,
+                           error_correction=qrcode.constants.ERROR_CORRECT_H)
+        qr.add_data(url)
+        qr.make(fit=True)
+        code = qr.make_image(fill_color='#292b27', back_color='white').convert('RGB')
+        cta.paste(code.resize((440, 440), Image.Resampling.NEAREST), (x, 800))
+        draw.text((x + 220, 1310), name, font=font(40), fill='#3b302a', anchor='mm')
+    cta.save(OUT / 'cta.jpg', quality=93)
+
+
+async def make_voice(quote):
+    import edge_tts
+    await edge_tts.Communicate(quote, 'en-US-GuyNeural').save(str(OUT / 'quote.mp3'))
+    await edge_tts.Communicate('Continue your Bible study. Scan to download the app for iPhone or Android.',
+                               'en-US-GuyNeural').save(str(OUT / 'cta.mp3'))
+
+
+def make_video(index, quote):
+    OUT.mkdir(parents=True, exist_ok=True)
+    make_frames(index)
+    asyncio.run(make_voice(quote))
+    art_seconds = duration(OUT / 'quote.mp3') + .4
+    cta_seconds = duration(OUT / 'cta.mp3') + 1
+    parts = []
+    for name, seconds in (('art', art_seconds), ('cta', cta_seconds)):
+        target = OUT / f'{name}.mp4'
+        run('ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-loop', '1',
+            '-framerate', '30', '-t', str(seconds), '-i', str(OUT / f'{name}.jpg'),
+            '-i', str(OUT / f'{"quote" if name == "art" else "cta"}.mp3'),
+            '-vf', 'format=yuv420p', '-c:v', 'libx264', '-preset', 'fast',
+            '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-af', 'apad',
+            '-shortest', '-movflags', '+faststart', str(target))
+        parts.append(target)
+    (OUT / 'parts.txt').write_text("file 'art.mp4'\nfile 'cta.mp4'\n", encoding='utf-8')
+    result = OUT / f'reel-{index:03}.mp4'
+    run('ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat',
+        '-safe', '0', '-i', str(OUT / 'parts.txt'), '-c', 'copy',
+        '-movflags', '+faststart', str(result))
+    return result
+
+
+def save(state, index):
+    STATE.write_text(json.dumps(state, indent=2) + '\n', encoding='utf-8')
+    if os.environ.get('GITHUB_ACTIONS'):
+        run('git', 'add', str(STATE))
+        if subprocess.run(['git', 'diff', '--cached', '--quiet']).returncode:
+            run('git', 'commit', '-m', f'Record Bible image reel {index:03} [skip ci]')
+            run('git', 'pull', '--rebase', 'origin', 'main')
+            run('git', 'push', 'origin', 'HEAD:main')
+
+
+def publish(index, path, post):
+    from youtube_uploader import upload_video
+    from scripts.bible_pilot.upload import graph
+
+    state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
+    entry = state.setdefault(str(index), {})
+    caption = (post['caption'].replace('Find the download links in our bio.',
+              f'iOS: {IOS}\nAndroid: {ANDROID}'))
+    if not entry.get('youtube'):
+        title = f"{post['quote']} | Bible Study #Shorts"[:100]
+        video_id = upload_video(str(path), title, caption, category_id='27',
+                                keywords='Jesus,Bible,Bible Study,Christian,Shorts',
+                                token_file='token_godisgreatest.pickle', privacy_status='public')
+        if not video_id:
+            raise RuntimeError('YouTube did not return an ID')
+        entry['youtube'] = f'https://youtu.be/{video_id}'
+        save(state, index)
+    if not entry.get('instagram'):
+        account = os.environ['IG_BUSINESS_ID']
+        if not entry.get('container_id'):
+            url = (f'https://github.com/cssmatter/Epic-Stories/releases/download/'
+                   f'{RELEASE}/reel-{index:03}.mp4')
+            entry['container_id'] = graph('POST', f'{account}/media',
+                                          media_type='REELS', video_url=url,
+                                          caption=caption, share_to_feed='true')['id']
+            save(state, index)
+        for _ in range(60):
+            status = graph('GET', entry['container_id'], fields='status_code')['status_code']
+            if status == 'FINISHED':
+                break
+            if status in ('ERROR', 'EXPIRED', 'PUBLISHED'):
+                raise RuntimeError(f'Instagram container status {status}; inspect before retry')
+            time.sleep(10)
+        else:
+            raise RuntimeError('Instagram processing timed out')
+        entry['instagram_id'] = graph('POST', f'{account}/media_publish',
+                                      creation_id=entry['container_id'])['id']
+        save(state, index)
+        entry['instagram'] = graph('GET', entry['instagram_id'], fields='permalink')['permalink']
+        save(state, index)
+    print(entry)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--index', type=int)
+    ap.add_argument('--select-only', action='store_true')
+    ap.add_argument('--render-only', action='store_true')
+    ap.add_argument('--publish-existing', action='store_true')
+    args = ap.parse_args()
+    index = args.index or selected_index(dt.datetime.now(dt.timezone.utc))
+    if args.select_only:
+        if os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+                out.write(f'index={index or ""}\n')
+        print(index or 'Outside posting hours')
+        return
+    if not index or not 1 <= index <= 100:
+        raise SystemExit('No valid post selected')
+    post = json.loads(MANIFEST.read_text(encoding='utf-8'))[index - 1]
+    path = OUT / f'reel-{index:03}.mp4' if args.publish_existing else make_video(index, post['quote'])
+    if not args.render_only:
+        publish(index, path, post)
+    print(path)
+
+
+if __name__ == '__main__':
+    main()
