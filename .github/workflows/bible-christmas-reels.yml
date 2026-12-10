@@ -50,7 +50,7 @@ jobs:
       - name: Install renderer
         if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
         run: |
-          pip install pillow qrcode requests
+          pip install pillow qrcode requests google-auth-oauthlib google-auth-httplib2 google-api-python-client
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg
       - name: Render quote artwork and download card
         if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)

@@ -12,7 +12,6 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from scripts.bible_instagram import reel_v2 as renderer
-from scripts.bible_pilot.upload import graph
 
 MANIFEST = ROOT / 'data/bible-christmas/manifest.json'
 STATE = ROOT / 'data/bible-christmas/upload-state.json'
@@ -75,6 +74,7 @@ def save(state, index):
 
 
 def publish(index, post):
+    from scripts.bible_pilot.upload import graph
     state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     entry = state.setdefault(str(index), {})
     if not entry.get('instagram'):
