@@ -1,0 +1,58 @@
+name: Bible Study - MOSS Voice Sample
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bible-moss-voice-sample
+  cancel-in-progress: false
+jobs:
+  sample:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            assets/bible-instagram/finished-v2
+            assets/bible-instagram/voice-moss-v1
+            assets/bible-year/app.png
+            scripts/bible_instagram
+            scripts/bible_pilot
+            data/bible-instagram
+            youtube_uploader.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow qrcode requests google-auth-oauthlib google-auth-httplib2 google-api-python-client
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Render MOSS voice sample
+        run: |
+          python scripts/bible_instagram/reel_v2.py --index 21 --render-only
+          cp output/bible-instagram-v2/daily/reel-021.mp4 moss-voice-sample.mp4
+      - name: Host sample for Instagram
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload bible-moss-voice-sample moss-voice-sample.mp4 --clobber
+      - name: Restore existing channel credentials
+        env:
+          CLIENT_SECRETS: ${{ secrets.CLIENT_SECRETS_JSON }}
+          CHANNEL_TOKEN: ${{ secrets.GODISGREATEST_TOKEN_PICKLE_BASE64 }}
+        run: |
+          python - <<'PY'
+          import os,base64,pathlib
+          pathlib.Path('client_secrets.json').write_text(os.environ['CLIENT_SECRETS'])
+          pathlib.Path('token_godisgreatest.pickle').write_bytes(base64.b64decode(os.environ['CHANNEL_TOKEN']))
+          PY
+      - name: Publish public sample to YouTube and Instagram
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN_GODISGREATEST }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID_GODISGREATEST }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python scripts/bible_instagram/publish_moss_sample.py
+      - name: Remove credentials
+        if: always()
+        run: rm -f client_secrets.json token_godisgreatest.pickle

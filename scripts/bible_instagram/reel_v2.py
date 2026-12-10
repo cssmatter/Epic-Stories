@@ -1,11 +1,9 @@
 """Render and publish the 100 native-lettering quote artworks as daily Reels/Shorts."""
 import argparse
-import asyncio
-import base64
 import datetime as dt
-import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -18,6 +16,7 @@ MANIFEST = ROOT / 'data/bible-instagram/manifest-v2.json'
 STATE = ROOT / 'data/bible-instagram/v2-reel-upload-state.json'
 OUT = ROOT / 'output/bible-instagram-v2/daily'
 APP = ROOT / 'assets/bible-year/app.png'
+VOICE = ROOT / 'assets/bible-instagram/voice-moss-v1'
 HOURS = (8, 11, 14, 17, 20)
 START = dt.date(2026, 12, 10)
 RELEASE = 'bible-instagram-v2-reels'
@@ -82,17 +81,18 @@ def make_frames(index):
     cta.save(OUT / 'cta.jpg', quality=93)
 
 
-async def make_voice(quote):
-    import edge_tts
-    await edge_tts.Communicate(quote, 'en-US-GuyNeural').save(str(OUT / 'quote.mp3'))
-    await edge_tts.Communicate('Continue your Bible study. Scan to download the app for iPhone or Android.',
-                               'en-US-GuyNeural').save(str(OUT / 'cta.mp3'))
+def make_voice(index):
+    for source, destination in ((VOICE / f'{index:03}.mp3', OUT / 'quote.mp3'),
+                                (VOICE / 'cta.mp3', OUT / 'cta.mp3')):
+        if not source.is_file():
+            raise FileNotFoundError(f'MOSS-TTS-Nano voice missing: {source}')
+        shutil.copyfile(source, destination)
 
 
-def make_video(index, quote):
+def make_video(index):
     OUT.mkdir(parents=True, exist_ok=True)
     make_frames(index)
-    asyncio.run(make_voice(quote))
+    make_voice(index)
     # Hold the quote artwork for exactly 10 seconds, then the QR card for 5.
     # Speed up speech only when needed, leaving a short pause at each end.
     for name, seconds, voice in (('art', 10, 'quote'), ('cta', 5, 'cta')):
@@ -189,7 +189,7 @@ def main():
     if not index or not 1 <= index <= 100:
         raise SystemExit('No valid post selected')
     post = json.loads(MANIFEST.read_text(encoding='utf-8'))[index - 1]
-    path = OUT / f'reel-{index:03}.mp4' if args.publish_existing else make_video(index, post['quote'])
+    path = OUT / f'reel-{index:03}.mp4' if args.publish_existing else make_video(index)
     if not args.render_only:
         publish(index, path, post)
     print(path)

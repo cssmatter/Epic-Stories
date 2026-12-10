@@ -26,6 +26,7 @@ jobs:
           ref: main
           sparse-checkout: |
             assets/bible-instagram/finished-v2
+            assets/bible-instagram/voice-moss-v1
             assets/bible-year/app.png
             scripts/bible_instagram
             scripts/bible_pilot
@@ -41,7 +42,7 @@ jobs:
         run: python scripts/bible_instagram/reel_v2.py --select-only ${POST_INDEX:+--index "$POST_INDEX"}
       - name: Install renderer and uploaders
         if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
-        run: pip install pillow qrcode edge-tts requests google-auth-oauthlib google-auth-httplib2 google-api-python-client
+        run: pip install pillow qrcode requests google-auth-oauthlib google-auth-httplib2 google-api-python-client
       - name: Install FFmpeg
         if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
         run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
