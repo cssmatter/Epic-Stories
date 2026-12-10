@@ -181,6 +181,11 @@ def main():
     args = ap.parse_args()
     index = args.index or selected_index(dt.datetime.now(dt.timezone.utc))
     if args.select_only:
+        if index and STATE.exists():
+            previous = json.loads(STATE.read_text(encoding='utf-8')).get(str(index), {})
+            if previous.get('youtube') and previous.get('instagram'):
+                print(f'Already published: {index}')
+                index = None
         if os.environ.get('GITHUB_OUTPUT'):
             with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
                 out.write(f'index={index or ""}\n')
