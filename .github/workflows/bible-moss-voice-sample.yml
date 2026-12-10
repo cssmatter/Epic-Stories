@@ -53,6 +53,17 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python scripts/bible_instagram/publish_moss_sample.py
+      - name: Remove published sample media
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,subprocess
+          state=json.load(open('data/bible-instagram/moss-sample-upload.json'))
+          if state.get('youtube') and state.get('instagram'):
+              subprocess.run(['gh','release','delete-asset','bible-moss-voice-sample','moss-voice-sample.mp4','--yes'],check=True)
+          PY
       - name: Remove credentials
         if: always()
         run: rm -f client_secrets.json token_godisgreatest.pickle
