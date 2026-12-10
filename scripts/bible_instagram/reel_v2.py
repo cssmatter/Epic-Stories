@@ -93,22 +93,28 @@ def make_video(index, quote):
     OUT.mkdir(parents=True, exist_ok=True)
     make_frames(index)
     asyncio.run(make_voice(quote))
-    art_seconds = duration(OUT / 'quote.mp3') + .4
-    cta_seconds = duration(OUT / 'cta.mp3') + 1
-    parts = []
-    for name, seconds in (('art', art_seconds), ('cta', cta_seconds)):
+    # Hold the quote artwork for exactly 10 seconds, then the QR card for 5.
+    # Speed up speech only when needed, leaving a short pause at each end.
+    for name, seconds, voice in (('art', 10, 'quote'), ('cta', 5, 'cta')):
         target = OUT / f'{name}.mp4'
+        speed = max(1.0, duration(OUT / f'{voice}.mp3') / (seconds - .35))
+        tempo = []
+        while speed > 2:
+            tempo.append('atempo=2')
+            speed /= 2
+        tempo.append(f'atempo={speed:.4f}')
+        tempo.append('apad')
         run('ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-loop', '1',
-            '-framerate', '30', '-t', str(seconds), '-i', str(OUT / f'{name}.jpg'),
-            '-i', str(OUT / f'{"quote" if name == "art" else "cta"}.mp3'),
+            '-framerate', '30', '-i', str(OUT / f'{name}.jpg'),
+            '-i', str(OUT / f'{voice}.mp3'),
             '-vf', 'format=yuv420p', '-c:v', 'libx264', '-preset', 'fast',
-            '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-af', 'apad',
-            '-shortest', '-movflags', '+faststart', str(target))
-        parts.append(target)
+            '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-af', ','.join(tempo),
+            '-frames:v', str(seconds * 30), '-t', str(seconds),
+            '-movflags', '+faststart', str(target))
     (OUT / 'parts.txt').write_text("file 'art.mp4'\nfile 'cta.mp4'\n", encoding='utf-8')
     result = OUT / f'reel-{index:03}.mp4'
     run('ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat',
-        '-safe', '0', '-i', str(OUT / 'parts.txt'), '-c', 'copy',
+        '-safe', '0', '-i', str(OUT / 'parts.txt'), '-c', 'copy', '-t', '15',
         '-movflags', '+faststart', str(result))
     return result
 
