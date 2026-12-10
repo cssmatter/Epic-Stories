@@ -340,7 +340,8 @@
     "youtube_long": {
       "pending": false,
       "id": "bvXTyi_gv_4",
-      "url": "https://youtu.be/bvXTyi_gv_4"
+      "url": "https://youtu.be/bvXTyi_gv_4",
+      "comment_warning": "Comments unavailable with current channel permissions; links remain in description."
     }
   }
 }
