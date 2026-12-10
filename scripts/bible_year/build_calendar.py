@@ -52,8 +52,8 @@ def build():
                 long.append({'title': label, 'text': text, 'icon': icon})
         long.append({'title': 'CONTINUE YOUR JOURNEY', 'text': cta + ' Find this book and weekly lesson in the app. Save this video and return to the reflection during your week.', 'icon': 'app'})
         tags = ['BibleStudy','ChristianFaith','DailyDevotional','BibleStudyApp','Scripture','Prayer','FaithJourney',audience.replace(' ', '')+'BibleStudy','ChristianEncouragement','GrowInFaith','BibleReflection','52WeekBibleStudy']
-        description = f"{title} | {audience} | Week {min(week,52)}\nRead: {source['scripture']}\n\nDownload our Bible Study app:\niOS: {LINKS['ios']}\nAndroid: {LINKS['android']}\n\n" + ' '.join('#'+x for x in tags)
-        entries.append({'id': f'day-{day+1:03}', 'date': str(start+dt.timedelta(days=day)), 'book':book,'week': min(week,52),'title':title,'scripture':source['scripture'],'source_week':source['week_number'],'editorial_recap':recap,'made_for_kids':book=='kids','short':short,'long':long,'description':description,'instagram_caption':description.split('\n\n#')[0]+'\n\n'+' '.join('#'+x for x in tags[:5]),'tags':tags,'links':LINKS})
+        description = takeaway + "\n\nSee more Bible studies in our app. Check the link in our bio.\n\n" + ' '.join('#'+x for x in tags)
+        entries.append({'id': f'day-{day+1:03}', 'date': str(start+dt.timedelta(days=day)), 'book':book,'week': min(week,52),'title':title,'scripture':source['scripture'],'source_week':source['week_number'],'editorial_recap':recap,'made_for_kids':book=='kids','short':short,'long':long,'description':description,'instagram_caption':description,'tags':tags,'links':LINKS})
     assert len(entries)==365 and len({e['date'] for e in entries})==365
     (DATA/'calendar.json').write_text(json.dumps(entries,ensure_ascii=False,indent=2),encoding='utf-8')
     (DATA/'calendar.csv').write_text('date,episode,book,week,recap\n'+'\n'.join(f"{e['date']},{e['id']},{e['book']},{e['week']},{e['editorial_recap']}" for e in entries)+'\n',encoding='utf-8')

@@ -23,9 +23,8 @@ def main():
             post['quote'], post['scripture'] = OVERRIDES[index]
         post['file'] = f'{index:03}.jpg'
         verse = 'Matthew 14:22-33' if index == 4 else post['scripture']
-        post['caption'] = (f"{post['quote']}\n\nRead {verse} in the "
-                           '52-Week Bible Study app. Find the download links in our bio.\n\n'
-                           '#Jesus #Bible #Trending #Instagram #BibleStudy')
+        post['caption'] = (f"{post['quote']}\n\nSee more Bible studies in our app. Check the link in our bio.\n\n"
+                           '#Jesus #Bible #BibleStudy #Christian #Faith #Prayer #Scripture #ChristianReels #Trending')
         source = SOURCE / f'{index:03}.png'
         if not source.exists():
             raise FileNotFoundError(source)

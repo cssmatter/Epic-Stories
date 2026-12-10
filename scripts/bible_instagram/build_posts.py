@@ -61,7 +61,7 @@ def build():
         draw.text((540,y+30),source,font=detail,fill=ink,anchor='mt')
         result=OUT/f'{i:03}.jpg';im.convert('RGB').save(result,quality=86,optimize=True)
         tags=['Jesus','Bible','Trending','Instagram','BibleStudy']
-        caption=f"{quote}\n\nRead {lesson['scripture']} in the 52-Week Bible Study app. Find the download links in our bio.\n\n"+' '.join('#'+t for t in tags)
+        caption=f"{quote}\n\nSee more Bible studies in our app. Check the link in our bio.\n\n"+' '.join('#'+t for t in tags)
         manifest.append({'id':i,'file':result.name,'quote':quote,'scripture':lesson['scripture'],'caption':caption,'source_episode':lesson['id'],'art':f'{((i-1)%10)+1:02}.png'})
     (DATA/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding='utf-8')
     assert len({x['quote'] for x in manifest})==100

@@ -39,13 +39,6 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN_GODISGREATEST }}
           IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID_GODISGREATEST }}
         run: python scripts/bible_instagram/publish_sample_reel.py
-      - name: Upload result record
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: bible-instagram-v2-sample-result
-          path: data/bible-instagram/v2-sample-upload.json
-          if-no-files-found: ignore
       - name: Remove credentials
         if: always()
         run: rm -f client_secrets.json token_godisgreatest.pickle

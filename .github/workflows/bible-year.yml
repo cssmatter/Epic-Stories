@@ -49,12 +49,12 @@ jobs:
           EPISODE: ${{ steps.select.outputs.episode }}
         run: python scripts/bible_year/render.py --episode "$EPISODE"
       - name: Save preview videos
-        if: steps.select.outputs.episode != ''
+        if: steps.select.outputs.episode != '' && github.event_name == 'workflow_dispatch' && !inputs.publish
         uses: actions/upload-artifact@v4
         with:
           name: bible-${{ steps.select.outputs.episode }}
           path: output/bible-year/${{ steps.select.outputs.episode }}/*.mp4
-          retention-days: 14
+          retention-days: 1
       - name: Publish daily pair
         if: steps.select.outputs.episode != '' && (github.event_name == 'schedule' || inputs.publish)
         env:
@@ -76,6 +76,12 @@ jobs:
           gh release view "bible-$EPISODE" || gh release create "bible-$EPISODE" --title "Bible Study $EPISODE" --notes 'Daily Bible study video assets.'
           gh release upload "bible-$EPISODE" output/bible-year/"$EPISODE"/*.mp4 --clobber
           python scripts/bible_year/publish.py ${CAMPAIGN_DATE:+--date "$CAMPAIGN_DATE"}
+      - name: Remove published release media
+        if: always() && steps.select.outputs.episode != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EPISODE: ${{ steps.select.outputs.episode }}
+        run: python scripts/bible_year/cleanup_release.py "$EPISODE"
       - name: Clean restored credentials
         if: always()
         run: rm -f client_secrets.json token_godisgreatest.pickle

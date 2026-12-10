@@ -135,8 +135,8 @@ def publish(index, path, post):
 
     state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     entry = state.setdefault(str(index), {})
-    caption = (post['caption'].replace('Find the download links in our bio.',
-              f'iOS: {IOS}\nAndroid: {ANDROID}'))
+    caption = (f"{post['quote']}\n\nSee more Bible studies in our app. Check the link in our bio.\n\n"
+               '#Jesus #Bible #BibleStudy #Christian #Faith #Prayer #Scripture #ChristianReels #Trending')
     if not entry.get('youtube'):
         title = f"{post['quote']} | Bible Study #Shorts"[:100]
         video_id = upload_video(str(path), title, caption, category_id='27',

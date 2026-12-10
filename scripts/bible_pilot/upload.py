@@ -13,6 +13,7 @@ from youtube_uploader import get_authenticated_service, upload_video
 STATE_PATH = ROOT / 'data/bible-pilot/upload-state.json'
 STATE = json.loads(STATE_PATH.read_text()) if STATE_PATH.exists() else {}
 RELEASE = 'https://github.com/cssmatter/Epic-Stories/releases/download/bible-seniors-week01-pilot'
+CAPTION = 'God remains our strength through every season.\n\nSee more Bible studies in our app. Check the link in our bio.\n\n#Jesus #Bible #BibleStudy #Christian #Faith #Prayer #Scripture'
 
 def save():
     STATE_PATH.write_text(json.dumps(STATE, indent=2) + '\n')
@@ -36,27 +37,13 @@ def youtube(kind):
     meta = metadata(kind)
     if not entry.get('id'):
         video_id = upload_video(str(ROOT / f'pilot-media/seniors-week-01-{kind}.mp4'),
-            meta['title'], meta['description'], category_id='27',
+            meta['title'], CAPTION, category_id='27',
             keywords='Bible study,Psalm 71,Christian encouragement,seniors,faith',
             token_file='token_godisgreatest.pickle',
             privacy_status=os.environ.get('YOUTUBE_PRIVACY', 'unlisted'))
         if not video_id:
             raise RuntimeError('YouTube upload did not return a video ID')
         entry.update(id=video_id, url=f'https://youtu.be/{video_id}')
-        save()
-    if not entry.get('comment_id'):
-        client = get_authenticated_service('token_godisgreatest.pickle')
-        try:
-            result = client.commentThreads().insert(part='snippet', body={'snippet': {
-                'videoId': entry['id'], 'topLevelComment': {'snippet': {'textOriginal': meta['comment']}}
-            }}).execute()
-            entry['comment_id'] = result['id']
-            entry.pop('comment_warning', None)
-        except Exception as exc:
-            if getattr(getattr(exc, 'resp', None), 'status', None) != 403 or 'insufficient' not in str(exc).lower():
-                raise
-            entry['comment_warning'] = 'Existing channel credentials permit uploading but not comments. Download links are in the description. Reauthorize with a comment-capable YouTube scope to enable comments.'
-            print('::warning::' + entry['comment_warning'])
         save()
     print(kind, entry['url'])
 
@@ -68,7 +55,7 @@ def instagram():
         if not entry.get('container_id'):
             result = graph('POST', f'{account}/media', media_type='REELS',
                 video_url=RELEASE + '/seniors-week-01-short.mp4',
-                caption=meta['description'], share_to_feed='true')
+                caption=CAPTION, share_to_feed='true')
             entry['container_id'] = result['id']
             save()
         for _ in range(60):
@@ -87,16 +74,6 @@ def instagram():
         save()
     entry['url'] = graph('GET', entry['id'], fields='permalink')['permalink']
     save()
-    if not entry.get('comment_id'):
-        try:
-            entry['comment_id'] = graph('POST', f'{entry["id"]}/comments', message=meta['comment'])['id']
-            entry.pop('comment_warning', None)
-        except RuntimeError as exc:
-            if not str(exc).startswith('Instagram API error 10:'):
-                raise
-            entry['comment_warning'] = 'Existing Instagram app credentials do not allow this comment action. Download links are in the Reel caption. Comment permission must be authorized separately.'
-            print('::warning::' + entry['comment_warning'])
-        save()
     print('Instagram', entry['url'])
 
 def main():

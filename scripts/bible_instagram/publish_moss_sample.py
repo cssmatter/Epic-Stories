@@ -31,8 +31,7 @@ def save(state):
 
 def main():
     state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
-    caption = (f"{POST['quote']}\n\nRead {POST['scripture']} in the 52-Week Bible Study app.\n"
-               f"iOS: {IOS}\nAndroid: {ANDROID}\n\n"
+    caption = (f"{POST['quote']}\n\nSee more Bible studies in our app. Check the link in our bio.\n\n"
                '#Jesus #Bible #BibleStudy #Christian #Faith #Instagram #Trending')
     if not state.get('youtube'):
         video_id = upload_video(str(VIDEO),

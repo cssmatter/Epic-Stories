@@ -71,13 +71,6 @@ jobs:
               git push origin HEAD:main
             fi
           fi
-      - name: Save upload results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: bible-pilot-results
-          path: data/bible-pilot/upload-state.json
-          if-no-files-found: ignore
       - name: Remove restored credentials
         if: always()
         run: rm -f client_secrets.json token_godisgreatest.pickle

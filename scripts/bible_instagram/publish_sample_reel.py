@@ -10,7 +10,7 @@ state=json.loads(STATE.read_text()) if STATE.exists() else {}
 def save():STATE.write_text(json.dumps(state,indent=2)+'\n')
 
 def main():
-    caption='Even in deep water, Christ is near. A reflection on Matthew 14:22–33.\n\nStudy Scripture with us in the 52-Week Bible Study app. iOS: https://apps.apple.com/app/id6770936148 Android: https://play.google.com/store/apps/details?id=com.cssmatter.biblestudylibrary\n\n#Jesus #Bible #Trending #Instagram #BibleStudy'
+    caption='Even in deep water, Christ is near.\n\nSee more Bible studies in our app. Check the link in our bio.\n\n#Jesus #Bible #Trending #Instagram #BibleStudy'
     if not state.get('youtube'):
         video=upload_video(str(ROOT/'sample-reel.mp4'),'Even in deep water, Christ is near | Bible Study #Shorts',caption,category_id='27',keywords='Jesus,Bible,Christian faith,shorts',token_file='token_godisgreatest.pickle',privacy_status='public')
         if not video:raise RuntimeError('YouTube did not return an ID')

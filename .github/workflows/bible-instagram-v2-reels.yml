@@ -78,6 +78,12 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python scripts/bible_instagram/reel_v2.py --index "$POST_INDEX" --publish-existing
+      - name: Remove published release media
+        if: always() && steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POST_INDEX: ${{ steps.select.outputs.index }}
+        run: python scripts/bible_instagram/cleanup_release.py "$POST_INDEX"
       - name: Remove restored credentials
         if: always()
         run: rm -f client_secrets.json token_godisgreatest.pickle
