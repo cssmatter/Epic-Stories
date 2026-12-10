@@ -1,0 +1,81 @@
+name: Bible Study - Christmas and New Year Reels
+on:
+  schedule:
+    - cron: '5 * * * *'
+  workflow_dispatch:
+    inputs:
+      index:
+        description: 'Christmas Reel number 1-160; blank selects the US Eastern slot'
+        type: string
+      publish:
+        description: 'Publish the selected Reel to Instagram'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: bible-christmas-reels
+  cancel-in-progress: false
+jobs:
+  reel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            assets/bible-christmas/finished
+            assets/bible-christmas/voice-moss
+            assets/bible-year/app.png
+            scripts/bible_instagram
+            scripts/bible_pilot
+            data/bible-christmas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Select US Eastern posting slot
+        id: select
+        env:
+          POST_INDEX: ${{ inputs.index }}
+        run: python scripts/bible_instagram/christmas_reels.py --select-only ${POST_INDEX:+--index "$POST_INDEX"}
+      - name: Check original artwork and MOSS narration
+        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          POST_INDEX: ${{ steps.select.outputs.index }}
+        run: |
+          test -s "assets/bible-christmas/finished/$(printf '%03d' "$POST_INDEX").jpg"
+          test -s "assets/bible-christmas/voice-moss/$(printf '%03d' "$POST_INDEX").mp3"
+          test -s assets/bible-christmas/voice-moss/cta.mp3
+      - name: Install renderer
+        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        run: |
+          pip install pillow qrcode requests
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Render quote artwork and download card
+        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          POST_INDEX: ${{ steps.select.outputs.index }}
+        run: python scripts/bible_instagram/christmas_reels.py --index "$POST_INDEX" --render-only
+      - name: Host Reel for Instagram ingestion
+        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POST_INDEX: ${{ steps.select.outputs.index }}
+        run: gh release upload bible-christmas-reels "output/bible-christmas/daily/reel-$(printf '%03d' "$POST_INDEX").mp4" --clobber
+      - name: Publish Instagram Reel
+        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          POST_INDEX: ${{ steps.select.outputs.index }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN_GODISGREATEST }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID_GODISGREATEST }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python scripts/bible_instagram/christmas_reels.py --index "$POST_INDEX" --publish-existing
+      - name: Remove media after publication
+        if: always() && steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POST_INDEX: ${{ steps.select.outputs.index }}
+        run: python scripts/bible_instagram/cleanup_christmas_release.py "$POST_INDEX"
