@@ -1,7 +1,8 @@
 name: Bible Study - Native Art Reels and Shorts
 on:
   schedule:
-    - cron: '5 * * * *'
+    - cron: '17 1,13,16,19,22 * * *'
+    - cron: '47 3 * * *'
   workflow_dispatch:
     inputs:
       index:
@@ -19,7 +20,7 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,26 +40,15 @@ jobs:
         id: select
         env:
           POST_INDEX: ${{ inputs.index }}
-        run: python scripts/bible_instagram/reel_v2.py --select-only ${POST_INDEX:+--index "$POST_INDEX"}
+        run: python scripts/bible_instagram/reel_v2.py --due ${POST_INDEX:+--index "$POST_INDEX"}
       - name: Install renderer and uploaders
-        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        if: steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
         run: pip install pillow qrcode requests google-auth-oauthlib google-auth-httplib2 google-api-python-client
       - name: Install FFmpeg
-        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        if: steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
         run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
-      - name: Render finished art as vertical reel
-        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
-        env:
-          POST_INDEX: ${{ steps.select.outputs.index }}
-        run: python scripts/bible_instagram/reel_v2.py --index "$POST_INDEX" --render-only
-      - name: Make reel accessible to Instagram
-        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          POST_INDEX: ${{ steps.select.outputs.index }}
-        run: gh release upload bible-instagram-v2-reels "output/bible-instagram-v2/daily/reel-$(printf '%03d' "$POST_INDEX").mp4" --clobber
       - name: Restore existing channel credentials
-        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        if: steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
         env:
           CLIENT_SECRETS: ${{ secrets.CLIENT_SECRETS_JSON }}
           CHANNEL_TOKEN: ${{ secrets.GODISGREATEST_TOKEN_PICKLE_BASE64 }}
@@ -68,22 +58,31 @@ jobs:
           pathlib.Path('client_secrets.json').write_text(os.environ['CLIENT_SECRETS'])
           pathlib.Path('token_godisgreatest.pickle').write_bytes(base64.b64decode(os.environ['CHANNEL_TOKEN']))
           PY
-      - name: Publish public YouTube Short and Instagram Reel
-        if: steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+      - name: Publish every due public Short and Reel
+        if: steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
         env:
-          POST_INDEX: ${{ steps.select.outputs.index }}
+          POST_INDICES: ${{ steps.select.outputs.indices }}
+          GH_TOKEN: ${{ github.token }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN_GODISGREATEST }}
           IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID_GODISGREATEST }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python scripts/bible_instagram/reel_v2.py --index "$POST_INDEX" --publish-existing
+          for POST_INDEX in $POST_INDICES; do
+            python scripts/bible_instagram/reel_v2.py --index "$POST_INDEX" --render-only
+            gh release upload bible-instagram-v2-reels "output/bible-instagram-v2/daily/reel-$(printf '%03d' "$POST_INDEX").mp4" --clobber
+            python scripts/bible_instagram/reel_v2.py --index "$POST_INDEX" --publish-existing
+            python scripts/bible_instagram/cleanup_release.py "$POST_INDEX"
+          done
       - name: Remove published release media
-        if: always() && steps.select.outputs.index != '' && (github.event_name == 'schedule' || inputs.publish)
+        if: always() && steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
         env:
           GH_TOKEN: ${{ github.token }}
-          POST_INDEX: ${{ steps.select.outputs.index }}
-        run: python scripts/bible_instagram/cleanup_release.py "$POST_INDEX"
+          POST_INDICES: ${{ steps.select.outputs.indices }}
+        run: |
+          for POST_INDEX in $POST_INDICES; do
+            python scripts/bible_instagram/cleanup_release.py "$POST_INDEX"
+          done
       - name: Remove restored credentials
         if: always()
         run: rm -f client_secrets.json token_godisgreatest.pickle

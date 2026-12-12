@@ -32,6 +32,22 @@ def selected_index(now):
     return index if 1 <= index <= 100 else None
 
 
+def due_indices(now, requested=None):
+    state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
+    if requested:
+        candidates = [requested]
+    else:
+        local = now.astimezone(ZoneInfo('America/New_York'))
+        day = (local.date() - START).days
+        candidates = [day * 5 + slot + 1 for slot, hour in enumerate(HOURS)
+                      if local.hour >= hour]
+        if not candidates:
+            candidates = [(day - 1) * 5 + slot + 1 for slot in range(5)]
+    return [index for index in candidates if 1 <= index <= 100 and
+            not (state.get(str(index), {}).get('youtube') and
+                 state.get(str(index), {}).get('instagram'))]
+
+
 def run(*args):
     subprocess.run(args, check=True)
 
@@ -131,7 +147,7 @@ def save(state, index):
 
 def publish(index, path, post):
     from youtube_uploader import upload_video
-    from scripts.bible_pilot.upload import graph
+    from scripts.bible_instagram.instagram_retry import publish_reel
 
     state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     entry = state.setdefault(str(index), {})
@@ -148,27 +164,9 @@ def publish(index, path, post):
         save(state, index)
     if not entry.get('instagram'):
         account = os.environ['IG_BUSINESS_ID']
-        if not entry.get('container_id'):
-            url = (f'https://github.com/cssmatter/Epic-Stories/releases/download/'
-                   f'{RELEASE}/reel-{index:03}.mp4')
-            entry['container_id'] = graph('POST', f'{account}/media',
-                                          media_type='REELS', video_url=url,
-                                          caption=caption, share_to_feed='true')['id']
-            save(state, index)
-        for _ in range(60):
-            status = graph('GET', entry['container_id'], fields='status_code')['status_code']
-            if status == 'FINISHED':
-                break
-            if status in ('ERROR', 'EXPIRED', 'PUBLISHED'):
-                raise RuntimeError(f'Instagram container status {status}; inspect before retry')
-            time.sleep(10)
-        else:
-            raise RuntimeError('Instagram processing timed out')
-        entry['instagram_id'] = graph('POST', f'{account}/media_publish',
-                                      creation_id=entry['container_id'])['id']
-        save(state, index)
-        entry['instagram'] = graph('GET', entry['instagram_id'], fields='permalink')['permalink']
-        save(state, index)
+        url = (f'https://github.com/cssmatter/Epic-Stories/releases/download/'
+               f'{RELEASE}/reel-{index:03}.mp4')
+        publish_reel(account, url, caption, entry, lambda: save(state, index))
     print(entry)
 
 
@@ -178,8 +176,17 @@ def main():
     ap.add_argument('--select-only', action='store_true')
     ap.add_argument('--render-only', action='store_true')
     ap.add_argument('--publish-existing', action='store_true')
+    ap.add_argument('--due', action='store_true')
     args = ap.parse_args()
     index = args.index or selected_index(dt.datetime.now(dt.timezone.utc))
+    if args.due:
+        indices = due_indices(dt.datetime.now(dt.timezone.utc), args.index)
+        value = ' '.join(map(str, indices))
+        if os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+                out.write(f'indices={value}\n')
+        print(value or 'No due Reels')
+        return
     if args.select_only:
         if index and STATE.exists():
             previous = json.loads(STATE.read_text(encoding='utf-8')).get(str(index), {})
