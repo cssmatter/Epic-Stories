@@ -369,7 +369,9 @@
   },
   "day-021": {
     "youtube_short": {
-      "pending": true
+      "pending": false,
+      "id": "SCKw2P_ufos",
+      "url": "https://youtu.be/SCKw2P_ufos"
     }
   }
 }
