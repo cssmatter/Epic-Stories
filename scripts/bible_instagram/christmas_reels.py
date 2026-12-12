@@ -43,12 +43,10 @@ def due_indices(now, requested=None):
     else:
         local = now.astimezone(ZoneInfo('America/New_York'))
         day = (local.date() - START).days
-        candidates = [day * 5 + slot + 1 for slot, hour in enumerate(HOURS)
-                      if local.hour >= hour]
-        if not candidates:
-            candidates = [(day - 1) * 5 + slot + 1 for slot in range(5)]
+        due_through = day * 5 + sum(local.hour >= hour for hour in HOURS)
+        candidates = range(11, min(160, due_through) + 1)
     return [index for index in candidates if 1 <= index <= 160 and
-            not state.get(str(index), {}).get('instagram')]
+            not state.get(str(index), {}).get('instagram')][:5]
 
 
 def make_frames(index):

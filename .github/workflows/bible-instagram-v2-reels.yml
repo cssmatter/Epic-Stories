@@ -3,6 +3,7 @@ on:
   schedule:
     - cron: '17 1,13,16,19,22 * * *'
     - cron: '47 3 * * *'
+    - cron: '17 5 * * *'
   workflow_dispatch:
     inputs:
       index:
