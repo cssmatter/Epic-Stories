@@ -78,7 +78,6 @@ jobs:
             python scripts/bible_instagram/reel_v2.py --index "$POST_INDEX" --render-only
             gh release upload bible-instagram-v2-reels "output/bible-instagram-v2/daily/reel-$(printf '%03d' "$POST_INDEX").mp4" --clobber
             python scripts/bible_instagram/reel_v2.py --index "$POST_INDEX" --publish-existing
-            python scripts/bible_instagram/cleanup_release.py "$POST_INDEX"
           done
       - name: Remove published release media
         if: always() && steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
