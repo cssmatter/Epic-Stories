@@ -55,6 +55,9 @@ jobs:
         if: steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
         run: |
           pip install pillow qrcode requests google-auth-oauthlib google-auth-httplib2 google-api-python-client
+          for source in /etc/apt/sources.list.d/*; do
+            if grep -q 'packages.microsoft.com' "$source"; then sudo mv "$source" "$source.disabled"; fi
+          done
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg
       - name: Publish every due Instagram Reel
         if: steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)

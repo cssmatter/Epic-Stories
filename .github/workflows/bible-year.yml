@@ -34,10 +34,15 @@ jobs:
           python-version: '3.11'
       - name: Install tools
         run: |
-          ffmpeg -version | head -n 1
-          fc-match DejaVuSans | head -n 1
+          for source in /etc/apt/sources.list.d/*; do
+            if grep -q 'packages.microsoft.com' "$source"; then
+              sudo mv "$source" "$source.disabled"
+            fi
+          done
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
           pip install edge-tts==7.3.1 playwright==1.58.0 qrcode==8.2 pillow==12.1.1 requests==2.32.5 google-auth-oauthlib==1.2.4 google-auth-httplib2==0.3.0 google-api-python-client==2.190.0
-          playwright install chromium
+          playwright install --with-deps chromium
       - name: Select episode
         id: select
         env:
