@@ -1,6 +1,8 @@
 name: Bible Study - Christmas and New Year Reels
 on:
   schedule:
+    # Check twice hourly so delayed GitHub cron runs catch up on due Reels.
+    - cron: '7,37 * * * *'
     - cron: '17 2,14,17,20,23 * * *'
     - cron: '47 3 * * *'
     - cron: '17 5 * * *'

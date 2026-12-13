@@ -43,9 +43,13 @@ def due_indices(now, requested=None):
         # The campaign became live on December 12. Earlier artwork remains
         # archived; every due post from launch onward stays in the retry queue.
         candidates = range(11, min(100, due_through) + 1)
-    return [index for index in candidates if 1 <= index <= 100 and
-            not (state.get(str(index), {}).get('youtube') and
-                 state.get(str(index), {}).get('instagram'))][:5]
+    pending = [index for index in candidates if 1 <= index <= 100 and
+               not (state.get(str(index), {}).get('youtube') and
+                    state.get(str(index), {}).get('instagram'))]
+    # Keep new Instagram posts on schedule even while the YouTube account is
+    # temporarily upload-limited and older Shorts await a retry.
+    pending.sort(key=lambda index: bool(state.get(str(index), {}).get('instagram')))
+    return pending[:5]
 
 
 def run(*args):
@@ -153,20 +157,28 @@ def publish(index, path, post):
     entry = state.setdefault(str(index), {})
     caption = (f"{post['quote']}\n\nSee more Bible studies in our app. Check the link in our bio.\n\n"
                '#Jesus #Bible #BibleStudy #Christian #Faith #Prayer #Scripture #ChristianReels #Trending')
-    if not entry.get('youtube'):
-        title = f"{post['quote']} | Bible Study #Shorts"[:100]
-        video_id = upload_video(str(path), title, caption, category_id='27',
-                                keywords='Jesus,Bible,Bible Study,Christian,Shorts',
-                                token_file='token_godisgreatest.pickle', privacy_status='public')
-        if not video_id:
-            raise RuntimeError('YouTube did not return an ID')
-        entry['youtube'] = f'https://youtu.be/{video_id}'
-        save(state, index)
+    # Instagram is the primary destination for this campaign. A YouTube
+    # upload-limit error must not prevent the Reel from being published.
     if not entry.get('instagram'):
         account = os.environ['IG_BUSINESS_ID']
         url = (f'https://github.com/cssmatter/Epic-Stories/releases/download/'
                f'{RELEASE}/reel-{index:03}.mp4')
         publish_reel(account, url, caption, entry, lambda: save(state, index))
+    if not entry.get('youtube'):
+        title = f"{post['quote']} | Bible Study #Shorts"[:100]
+        try:
+            video_id = upload_video(str(path), title, caption, category_id='27',
+                                    keywords='Jesus,Bible,Bible Study,Christian,Shorts',
+                                    token_file='token_godisgreatest.pickle', privacy_status='public')
+        except Exception as exc:
+            if 'uploadLimitExceeded' in str(exc) or 'exceeded the number of videos' in str(exc):
+                print(f'YouTube upload limit reached for reel {index:03}; Instagram is published. Retrying later.')
+                return
+            raise
+        if not video_id:
+            raise RuntimeError('YouTube did not return an ID')
+        entry['youtube'] = f'https://youtu.be/{video_id}'
+        save(state, index)
     print(entry)
 
 
