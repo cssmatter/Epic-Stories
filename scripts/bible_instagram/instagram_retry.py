@@ -1,7 +1,9 @@
 """Resume Instagram Reel publication without knowingly creating duplicates."""
+import json
 import time
 
-def publish_reel(account, video_url, caption, entry, save, *, attempts=5):
+def publish_reel(account, video_url, caption, entry, save, *, attempts=5,
+                 audio_configuration=None):
     from scripts.bible_pilot.upload import graph
     if entry.get('instagram'):
         return
@@ -53,9 +55,13 @@ def publish_reel(account, video_url, caption, entry, save, *, attempts=5):
             continue
         try:
             if not entry.get('container_id'):
-                entry['container_id'] = graph('POST', f'{account}/media',
-                    media_type='REELS', video_url=video_url, caption=caption,
-                    share_to_feed='true')['id']
+                params = dict(media_type='REELS', video_url=video_url,
+                              caption=caption, share_to_feed='true')
+                if audio_configuration:
+                    params['audio_configuration'] = json.dumps(
+                        audio_configuration, separators=(',', ':'))
+                entry['container_id'] = graph(
+                    'POST', f'{account}/media', **params)['id']
                 save()
             for _ in range(60):
                 status = graph('GET', entry['container_id'], fields='status_code')['status_code']

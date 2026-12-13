@@ -18,6 +18,15 @@ MUSIC = ROOT / 'assets/shayari/A Quiet Thought - Wayne Jones.mp3'
 START = dt.date(2026, 12, 14)
 HOURS = (11, 20)
 RELEASE = 'shayari-image-reels'
+HASHTAGS = '#HindiShayari #Shayari #HindiPoetry #ShayariReels #TrendingReels'
+TRENDING_AUDIO_SEARCHES = (
+    'Dilruba Dilnasheen', 'Barsaat', 'Arz Kiya Hai', 'Khat',
+    'Tu Mil Jaaye', 'Alfaaz',
+)
+CURATED_HINDI_TITLES = {
+    'maya maya (instrumental)', 'nayi rahein', 'vayam', 'pyar ka kalma',
+    'zara si hansi', 'baatein', 'mutyaar ve', 'winter in delhi (feat. nuno silva)',
+}
 
 
 def due_indices(now, requested=None):
@@ -63,17 +72,79 @@ def render(index):
     return video
 
 
+def choose_instagram_audio(index, state, entry):
+    """Choose a distinct eligible Hindi track, preferring current India trends."""
+    from scripts.bible_pilot.upload import graph
+
+    saved = entry.get('instagram_audio')
+    if saved and saved.get('audio_id'):
+        return {'audio_id': saved['audio_id'], 'audio_volume': 80,
+                'video_volume': 0}
+
+    used = {(item.get('instagram_audio') or {}).get('audio_id')
+            for item in state.values() if isinstance(item, dict)}
+    used.discard(None)
+    queries = list(TRENDING_AUDIO_SEARCHES)
+    offset = (index - 1) % len(queries)
+    queries = queries[offset:] + queries[:offset] + ['Hindi songs', 'Bollywood']
+    fallback = []
+
+    for query in queries:
+        try:
+            result = graph('GET', 'ig_audio', audio_type='music',
+                           user_id=os.environ['IG_BUSINESS_ID'],
+                           search_query=query)
+        except RuntimeError as exc:
+            print(f'Instagram audio search unavailable for {query!r}: {exc}')
+            continue
+        tracks = result.get('audio', [])
+        fallback.extend(tracks)
+        if query in TRENDING_AUDIO_SEARCHES:
+            needle = query.casefold()
+            matches = [track for track in tracks
+                       if needle in track.get('title', '').casefold()
+                       and track.get('audio_id')]
+            fresh = next((track for track in matches
+                          if track.get('audio_id') not in used), None)
+            if fresh:
+                selected = fresh
+                break
+    else:
+        selected = None
+
+    if not selected:
+        curated = [track for track in fallback
+                   if track.get('title', '').casefold() in CURATED_HINDI_TITLES]
+        selected = next((track for track in curated
+                         if track.get('audio_id') not in used), None)
+        if not selected and curated:
+            selected = curated[(index - 1) % len(curated)]
+    if not selected or not selected.get('audio_id'):
+        raise RuntimeError('Instagram returned no usable Hindi or trending music track')
+
+    entry['instagram_audio'] = {
+        'audio_id': selected['audio_id'],
+        'title': selected.get('title', ''),
+        'artist': selected.get('display_artist', ''),
+    }
+    save(state, index)
+    print('Selected Instagram music:', entry['instagram_audio'])
+    return {'audio_id': selected['audio_id'], 'audio_volume': 80,
+            'video_volume': 0}
+
+
 def publish(index, video, quote):
     from scripts.bible_instagram.instagram_retry import publish_reel
     from youtube_uploader import upload_video
     state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     entry = state.setdefault(str(index), {})
-    caption = quote + '\n\n' + '#Shayari #HindiShayari #HindiPoetry #Ghazal #Poetry #Reels #Shorts'
+    caption = quote + '\n\n' + HASHTAGS
     if not entry.get('instagram'):
         url = (f'https://github.com/cssmatter/Epic-Stories/releases/download/'
                f'{RELEASE}/reel-{index:03}.mp4')
         publish_reel(os.environ['IG_BUSINESS_ID'], url, caption, entry,
-                     lambda: save(state, index))
+                     lambda: save(state, index),
+                     audio_configuration=choose_instagram_audio(index, state, entry))
     if not entry.get('youtube'):
         try:
             video_id = upload_video(str(video), quote.splitlines()[0][:75] + ' #Shorts', caption,
