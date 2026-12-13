@@ -1,0 +1,92 @@
+name: Hindi Shayari - Illustrated Reels and Shorts
+on:
+  schedule:
+    # 11 AM and 8 PM India time, plus retry checks for delayed GitHub cron.
+    - cron: '30 5,14 * * *'
+    - cron: '17 7,16 * * *'
+  workflow_dispatch:
+    inputs:
+      index:
+        description: 'Shayari image number 1-50; blank selects due posts'
+        type: string
+      publish:
+        description: 'Publish to the existing Shayari Instagram and YouTube accounts'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: shayari-image-reels
+  cancel-in-progress: false
+jobs:
+  reel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            assets/shayari/image-reels
+            assets/shayari/A Quiet Thought - Wayne Jones.mp3
+            data/shayari/image-reels.json
+            data/shayari/image-reels-state.json
+            scripts/shayari/image_reels.py
+            scripts/shayari/cleanup_image_reel.py
+            scripts/bible_instagram/instagram_retry.py
+            scripts/bible_pilot/upload.py
+            youtube_uploader.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Select due India posting slots
+        id: select
+        env:
+          POST_INDEX: ${{ inputs.index }}
+        run: python scripts/shayari/image_reels.py --due ${POST_INDEX:+--index "$POST_INDEX"}
+      - name: Install renderer and uploaders
+        if: steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
+        run: |
+          pip install requests google-auth-oauthlib google-auth-httplib2 google-api-python-client
+          for source in /etc/apt/sources.list.d/*; do
+            if grep -q 'packages.microsoft.com' "$source"; then sudo mv "$source" "$source.disabled"; fi
+          done
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Restore Shayari channel credentials
+        if: steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          CLIENT_SECRETS: ${{ secrets.CLIENT_SECRETS_JSON }}
+          CHANNEL_TOKEN: ${{ secrets.SHAYARI_TOKEN_PICKLE_BASE64 }}
+        run: |
+          python - <<'PY'
+          import os,base64,pathlib
+          pathlib.Path('client_secrets.json').write_text(os.environ['CLIENT_SECRETS'])
+          pathlib.Path('token_shayari.pickle').write_bytes(base64.b64decode(os.environ['CHANNEL_TOKEN']))
+          PY
+      - name: Publish due Shayari Reels and Shorts
+        if: steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          POST_INDICES: ${{ steps.select.outputs.indices }}
+          GH_TOKEN: ${{ github.token }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN_SHAYARI }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID_SHAYARI }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for POST_INDEX in $POST_INDICES; do
+            python scripts/shayari/image_reels.py --index "$POST_INDEX" --render-only
+            gh release upload shayari-image-reels "output/shayari-image-reels/reel-$(printf '%03d' "$POST_INDEX").mp4" --clobber
+            python scripts/shayari/image_reels.py --index "$POST_INDEX" --publish-existing
+          done
+      - name: Remove media after both posts
+        if: always() && steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POST_INDICES: ${{ steps.select.outputs.indices }}
+        run: |
+          for POST_INDEX in $POST_INDICES; do
+            python scripts/shayari/cleanup_image_reel.py "$POST_INDEX"
+          done
+      - name: Remove restored credentials
+        if: always()
+        run: rm -f client_secrets.json token_shayari.pickle
