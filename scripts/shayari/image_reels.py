@@ -27,7 +27,8 @@ def due_indices(now, requested=None):
     else:
         local = now.astimezone(ZoneInfo('Asia/Kolkata'))
         day = (local.date() - START).days
-        through = day * 2 + sum(local.hour >= hour for hour in HOURS)
+        # Reel 001 was published as the launch sample on December 13.
+        through = 1 + day * 2 + sum(local.hour >= hour for hour in HOURS)
         candidates = range(1, min(50, through) + 1)
     pending = [i for i in candidates if 1 <= i <= 50 and not
                (state.get(str(i), {}).get('instagram') and state.get(str(i), {}).get('youtube'))]
