@@ -3,6 +3,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -72,6 +73,12 @@ def render(index):
     return video
 
 
+def title_matches_search(query, title):
+    phrase = ' ' + re.sub(r'[^\w]+', ' ', query.casefold()).strip() + ' '
+    candidate = ' ' + re.sub(r'[^\w]+', ' ', title.casefold()).strip() + ' '
+    return phrase in candidate
+
+
 def choose_instagram_audio(index, state, entry):
     """Choose a distinct eligible Hindi track, preferring current India trends."""
     from scripts.bible_pilot.upload import graph
@@ -100,9 +107,8 @@ def choose_instagram_audio(index, state, entry):
         tracks = result.get('audio', [])
         fallback.extend(tracks)
         if query in TRENDING_AUDIO_SEARCHES:
-            needle = query.casefold()
             matches = [track for track in tracks
-                       if needle in track.get('title', '').casefold()
+                       if title_matches_search(query, track.get('title', ''))
                        and track.get('audio_id')]
             fresh = next((track for track in matches
                           if track.get('audio_id') not in used), None)
