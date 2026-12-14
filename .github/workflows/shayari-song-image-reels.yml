@@ -47,7 +47,7 @@ jobs:
       - name: Install renderer and publisher
         if: steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
         run: |
-          pip install requests
+          pip install requests google-auth-oauthlib google-auth-httplib2 google-api-python-client
           for source in /etc/apt/sources.list.d/*; do
             if grep -q 'packages.microsoft.com' "$source"; then sudo mv "$source" "$source.disabled"; fi
           done
