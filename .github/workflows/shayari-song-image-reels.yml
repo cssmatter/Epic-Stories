@@ -1,0 +1,78 @@
+name: Hindi Shayari - Song-inspired Instagram Reels
+on:
+  schedule:
+    # Begin after the existing 50-image batch, at 11 AM and 8 PM India time.
+    - cron: '30 5,14 * * *'
+    - cron: '17 7,16 * * *'
+  workflow_dispatch:
+    inputs:
+      index:
+        description: 'Song-inspired Shayari image number 1-100; blank selects due posts'
+        type: string
+      publish:
+        description: 'Publish to the Shayari Instagram account'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: shayari-song-image-reels
+  cancel-in-progress: false
+jobs:
+  reel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            assets/shayari/song-reels
+            assets/shayari/A Quiet Thought - Wayne Jones.mp3
+            data/shayari/song-image-reels.json
+            data/shayari/song-image-reels-state.json
+            data/shayari/image-reels-state.json
+            scripts/shayari/song_image_reels.py
+            scripts/shayari/cleanup_song_image_reel.py
+            scripts/bible_instagram/instagram_retry.py
+            scripts/bible_pilot/upload.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Select due India posting slots
+        id: select
+        env:
+          POST_INDEX: ${{ inputs.index }}
+        run: python scripts/shayari/song_image_reels.py --due ${POST_INDEX:+--index "$POST_INDEX"}
+      - name: Install renderer and publisher
+        if: steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
+        run: |
+          pip install requests
+          for source in /etc/apt/sources.list.d/*; do
+            if grep -q 'packages.microsoft.com' "$source"; then sudo mv "$source" "$source.disabled"; fi
+          done
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Publish song-inspired Reels to Instagram
+        if: steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          POST_INDICES: ${{ steps.select.outputs.indices }}
+          GH_TOKEN: ${{ github.token }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN_SHAYARI }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID_SHAYARI }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for POST_INDEX in $POST_INDICES; do
+            python scripts/shayari/song_image_reels.py --index "$POST_INDEX" --render-only
+            gh release upload shayari-image-reels "output/shayari-song-reels/song-reel-$(printf '%03d' "$POST_INDEX").mp4" --clobber
+            python scripts/shayari/song_image_reels.py --index "$POST_INDEX" --publish-existing
+          done
+      - name: Remove posted media
+        if: always() && steps.select.outputs.indices != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POST_INDICES: ${{ steps.select.outputs.indices }}
+        run: |
+          for POST_INDEX in $POST_INDICES; do
+            python scripts/shayari/cleanup_song_image_reel.py "$POST_INDEX"
+          done

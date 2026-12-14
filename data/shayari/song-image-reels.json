@@ -1,0 +1,602 @@
+[
+  {
+    "song": "Yaaron",
+    "mood": "friendship",
+    "quote": "दोस्ती का हाथ थाम लिया,\nतो रास्ता घर-सा लगने लगा।",
+    "visual": "old friends sharing tea on a rooftop at sunset"
+  },
+  {
+    "song": "Tera Yaar Hoon Main",
+    "mood": "friendship",
+    "quote": "जब दुनिया ने मुँह मोड़ा,\nदोस्त ने कंधा आगे कर दिया।",
+    "visual": "two friends cycling beside a quiet river"
+  },
+  {
+    "song": "Atrangi Yaari",
+    "mood": "friendship",
+    "quote": "हमारी हँसी का कोई मौसम नहीं,\nयारी हर दिन रंगीन बना देती है।",
+    "visual": "friends laughing under a monsoon awning"
+  },
+  {
+    "song": "Dil Chahta Hai",
+    "mood": "friendship",
+    "quote": "कुछ सफ़र मंज़िल नहीं माँगते,\nबस दोस्त साथ चलते रहें।",
+    "visual": "a small group watching sunrise from a hill"
+  },
+  {
+    "song": "Jaane Kyun",
+    "mood": "friendship",
+    "quote": "तेरी बेवजह की बातों में,\nमेरी आधी थकान उतर जाती है।",
+    "visual": "two friends on a train platform with backpacks"
+  },
+  {
+    "song": "Khaabon Ke Parinday",
+    "mood": "friendship",
+    "quote": "हमने सपनों को पंख दिए,\nऔर यारों ने आसमान अपना कहा।",
+    "visual": "friends playing cricket in a neighborhood lane"
+  },
+  {
+    "song": "Ik Junoon",
+    "mood": "friendship",
+    "quote": "राह मुश्किल थी, कदम हल्के,\nदोस्ती ने सफ़र को गीत बना दिया।",
+    "visual": "a handwritten postcard beside chai and marigolds"
+  },
+  {
+    "song": "Yaariyan",
+    "mood": "friendship",
+    "quote": "तेरे साथ बिताए लम्हे,\nकैलेंडर से नहीं दिल से गिने।",
+    "visual": "friends walking beneath trees in autumn light"
+  },
+  {
+    "song": "Veere",
+    "mood": "friendship",
+    "quote": "जो मेरी चुप्पी पढ़ ले,\nवही दोस्ती की भाषा जानता है।",
+    "visual": "two friends sharing an umbrella on a city street"
+  },
+  {
+    "song": "Gallan Goodiyaan",
+    "mood": "friendship",
+    "quote": "जब अपने हँसते हुए मिलें,\nतो छोटी शाम भी त्योहार बनती है।",
+    "visual": "friends sitting on a wall beside a glowing fair"
+  },
+  {
+    "song": "Dosti",
+    "mood": "friendship",
+    "quote": "हार के बाद भी जो हँसाए,\nवही यार सबसे ख़ास होता है।",
+    "visual": "old friends sharing tea on a rooftop at sunset"
+  },
+  {
+    "song": "Woh Din",
+    "mood": "friendship",
+    "quote": "पुरानी तस्वीरें खुलीं तो,\nदोस्ती फिर वहीं मुस्कुरा उठी।",
+    "visual": "two friends cycling beside a quiet river"
+  },
+  {
+    "song": "Jaane Nahi Denge Tujhe",
+    "mood": "friendship",
+    "quote": "तू थक कर बैठ भी जाए,\nहम तेरा हौसला थाम लेंगे।",
+    "visual": "friends laughing under a monsoon awning"
+  },
+  {
+    "song": "Tere Jaisa Yaar Kahan",
+    "mood": "friendship",
+    "quote": "भीड़ बहुत थी शहर में,\nअपना कहने वाला एक दोस्त था।",
+    "visual": "a small group watching sunrise from a hill"
+  },
+  {
+    "song": "Yeh Dosti",
+    "mood": "friendship",
+    "quote": "साथ चलने की क़सम नहीं,\nमुड़कर देखने का भरोसा है।",
+    "visual": "two friends on a train platform with backpacks"
+  },
+  {
+    "song": "Tera Fikar",
+    "mood": "friendship",
+    "quote": "तेरी फ़िक्र दोस्ती की है,\nइसमें कोई हिसाब नहीं।",
+    "visual": "friends playing cricket in a neighborhood lane"
+  },
+  {
+    "song": "Zindagi Na Milegi Dobara",
+    "mood": "friendship",
+    "quote": "कुछ यादें जेब में रख लीं,\nऔर बाकी दोस्तों के नाम कर दीं।",
+    "visual": "a handwritten postcard beside chai and marigolds"
+  },
+  {
+    "song": "Dil Dhadakne Do",
+    "mood": "friendship",
+    "quote": "यारों संग खुली हवा मिले,\nतो दिल फिर से जवान हो जाता है।",
+    "visual": "friends walking beneath trees in autumn light"
+  },
+  {
+    "song": "Masti Ki Paathshala",
+    "mood": "friendship",
+    "quote": "हमने शरारतें बाँटीं,\nऔर उम्र भर की यादें जोड़ लीं।",
+    "visual": "two friends sharing an umbrella on a city street"
+  },
+  {
+    "song": "Yaar Mod Do",
+    "mood": "friendship",
+    "quote": "मुसीबत मोड़ बदलती रही,\nदोस्त हर मोड़ पर मिलते रहे।",
+    "visual": "friends sitting on a wall beside a glowing fair"
+  },
+  {
+    "song": "Tere Jaisa Yaar Kahan (Live)",
+    "mood": "friendship",
+    "quote": "मेरी जीत पर सबसे पहले,\nतेरी आँखों में चमक आई।",
+    "visual": "old friends sharing tea on a rooftop at sunset"
+  },
+  {
+    "song": "Mera Yaar",
+    "mood": "friendship",
+    "quote": "दोस्ती की छाँव में,\nधूप भी कम चुभती है।",
+    "visual": "two friends cycling beside a quiet river"
+  },
+  {
+    "song": "Yaar Anmulle",
+    "mood": "friendship",
+    "quote": "क़ीमती चीज़ें कम हैं,\nपर यारों का साथ बहुत है।",
+    "visual": "friends laughing under a monsoon awning"
+  },
+  {
+    "song": "Chhichhore (Title Track)",
+    "mood": "friendship",
+    "quote": "गिरने के बाद उठना सीखा,\nयारों ने हार को कहानी बनाया।",
+    "visual": "a small group watching sunrise from a hill"
+  },
+  {
+    "song": "Aashayein",
+    "mood": "friendship",
+    "quote": "तेरे भरोसे से दोस्त,\nमेरे सपनों ने फिर उड़ना सीखा।",
+    "visual": "two friends on a train platform with backpacks"
+  },
+  {
+    "song": "Dilruba Dilnasheen",
+    "mood": "love",
+    "quote": "तेरी हँसी से शाम महकती है,\nतेरी याद से रात चमकती है।",
+    "visual": "a couple beside a lantern-lit lake at blue hour"
+  },
+  {
+    "song": "Alfaaz",
+    "mood": "love",
+    "quote": "तेरे नाम की नरमी से,\nमेरे लफ़्ज़ भी फूल बने।",
+    "visual": "two silhouettes crossing a flower market at dawn"
+  },
+  {
+    "song": "Barsaat",
+    "mood": "love",
+    "quote": "बारिश की हर बूँद में,\nतेरा कोई पैग़ाम मिला।",
+    "visual": "a couple sharing an umbrella beneath monsoon lights"
+  },
+  {
+    "song": "Arz Kiya Hai",
+    "mood": "love",
+    "quote": "तुझे सोचूँ तो ख़ामोशी,\nभी धीरे से मुस्कुराती है।",
+    "visual": "a quiet balcony with two cups of chai and city lights"
+  },
+  {
+    "song": "Tu Mil Jaaye",
+    "mood": "love",
+    "quote": "तू मिल जाए तो रास्ते,\nअपने आप घर बन जाएँ।",
+    "visual": "two people meeting on a footbridge in spring"
+  },
+  {
+    "song": "Tum Ho Toh",
+    "mood": "love",
+    "quote": "तेरे होने से कमरे में,\nसुबह थोड़ी पहले आती है।",
+    "visual": "a couple watching the first light from a hilltop"
+  },
+  {
+    "song": "Jo Tum Mere Ho",
+    "mood": "love",
+    "quote": "तेरे साथ की छोटी बातें,\nमेरी सबसे बड़ी दौलत हैं।",
+    "visual": "hands nearly touching beside a garden fountain"
+  },
+  {
+    "song": "Kesariya",
+    "mood": "love",
+    "quote": "तेरी आँखों की रोशनी,\nमेरे मौसम रंग देती है।",
+    "visual": "a couple walking beside the sea at twilight"
+  },
+  {
+    "song": "Raataan Lambiyan",
+    "mood": "love",
+    "quote": "तेरी बातों में रात ढले,\nसुबह भी मीठी लगती है।",
+    "visual": "two silhouettes near a glowing window on a winter night"
+  },
+  {
+    "song": "Heeriye",
+    "mood": "love",
+    "quote": "तेरे पास ठहरकर जाना,\nसुकून भी एक जगह होता है।",
+    "visual": "a couple sharing a quiet moment in a railway station garden"
+  },
+  {
+    "song": "O Maahi",
+    "mood": "love",
+    "quote": "तेरी ओर मुड़ते ही,\nदिल को रास्ता मिल जाता है।",
+    "visual": "a couple beside a lantern-lit lake at blue hour"
+  },
+  {
+    "song": "Tere Vaaste",
+    "mood": "love",
+    "quote": "तेरी ख़ुशी की ख़ातिर,\nहर दिन नया सा लगता है।",
+    "visual": "two silhouettes crossing a flower market at dawn"
+  },
+  {
+    "song": "Apna Bana Le",
+    "mood": "love",
+    "quote": "अपना कहकर देख तो,\nयह दिल घर-सा हो जाएगा।",
+    "visual": "a couple sharing an umbrella beneath monsoon lights"
+  },
+  {
+    "song": "Hawayein",
+    "mood": "love",
+    "quote": "तेरी याद की हवा चली,\nमेरी खिड़की गीत गुनगुनाई।",
+    "visual": "a quiet balcony with two cups of chai and city lights"
+  },
+  {
+    "song": "Phir Aur Kya Chahiye",
+    "mood": "love",
+    "quote": "तेरी मुस्कान मिल जाए,\nदिन से और क्या माँगूँ।",
+    "visual": "two people meeting on a footbridge in spring"
+  },
+  {
+    "song": "Satranga",
+    "mood": "love",
+    "quote": "तेरे रंग में रंग कर,\nमैंने खुद को नया पाया।",
+    "visual": "a couple watching the first light from a hilltop"
+  },
+  {
+    "song": "Pehle Bhi Main",
+    "mood": "love",
+    "quote": "तुझसे मिलकर लगा,\nदिल कहीं पहले भी यहीं था।",
+    "visual": "hands nearly touching beside a garden fountain"
+  },
+  {
+    "song": "Sajni",
+    "mood": "love",
+    "quote": "तेरी आहट से आँगन,\nअपनेपन से भर जाता है।",
+    "visual": "a couple walking beside the sea at twilight"
+  },
+  {
+    "song": "Dil Diyan Gallan",
+    "mood": "love",
+    "quote": "जो बात आँखें कहती हैं,\nउसे लफ़्ज़ों की ज़रूरत क्या।",
+    "visual": "two silhouettes near a glowing window on a winter night"
+  },
+  {
+    "song": "Tera Hone Laga Hoon",
+    "mood": "love",
+    "quote": "तेरे करीब आकर ही,\nअपने दिल की ख़बर हुई।",
+    "visual": "a couple sharing a quiet moment in a railway station garden"
+  },
+  {
+    "song": "Aankhon Mein Teri",
+    "mood": "love",
+    "quote": "तेरी नज़र ठहरी तो,\nवक़्त भी पल भर रुक गया।",
+    "visual": "a couple beside a lantern-lit lake at blue hour"
+  },
+  {
+    "song": "Pehla Nasha",
+    "mood": "love",
+    "quote": "पहली सी धड़कन अब भी,\nतेरे ख़याल से जागती है।",
+    "visual": "two silhouettes crossing a flower market at dawn"
+  },
+  {
+    "song": "Saibo",
+    "mood": "love",
+    "quote": "धीमे से साथ चलें,\nदुनिया को जल्दी क्या है।",
+    "visual": "a couple sharing an umbrella beneath monsoon lights"
+  },
+  {
+    "song": "Main Rang Sharbaton Ka",
+    "mood": "love",
+    "quote": "तेरी बातों की मिठास,\nदिन भर मेरे साथ रही।",
+    "visual": "a quiet balcony with two cups of chai and city lights"
+  },
+  {
+    "song": "Zaalima",
+    "mood": "love",
+    "quote": "तेरे नाम की धुन ने,\nदिल का शोर थाम लिया।",
+    "visual": "two people meeting on a footbridge in spring"
+  },
+  {
+    "song": "Khat",
+    "mood": "heartbreak",
+    "quote": "तेरा ख़त अब भी रखा है,\nबस जवाब लिखना छोड़ दिया।",
+    "visual": "a lone figure on an empty railway platform at dusk"
+  },
+  {
+    "song": "Agar Tum Saath Ho",
+    "mood": "heartbreak",
+    "quote": "साथ की याद बची है,\nरास्ता मगर अलग हुआ।",
+    "visual": "rain tracing a window beside an unopened letter"
+  },
+  {
+    "song": "Channa Mereya",
+    "mood": "heartbreak",
+    "quote": "तेरी ख़ुशी की दुआ में,\nअपना दर्द भी रख आया।",
+    "visual": "a quiet room with one chair and fading afternoon light"
+  },
+  {
+    "song": "Tujhe Bhula Diya",
+    "mood": "heartbreak",
+    "quote": "भूलने की हर कोशिश ने,\nतेरा नाम और साफ़ किया।",
+    "visual": "a lone figure walking past a closed flower shop"
+  },
+  {
+    "song": "Phir Le Aaya Dil",
+    "mood": "heartbreak",
+    "quote": "दिल लौट तो आया,\nमगर पहले जैसा नहीं।",
+    "visual": "a paper boat drifting beneath a gray bridge"
+  },
+  {
+    "song": "Hamari Adhuri Kahani",
+    "mood": "heartbreak",
+    "quote": "कहानी अधूरी रह गई,\nपर एहसास पूरा था।",
+    "visual": "an empty café table with two cups, one untouched"
+  },
+  {
+    "song": "Bekhayali",
+    "mood": "heartbreak",
+    "quote": "तेरी ख़ामोशी के बाद,\nदिल ने खुद से बात की।",
+    "visual": "a solitary walk through a misty garden after rain"
+  },
+  {
+    "song": "Khairiyat",
+    "mood": "heartbreak",
+    "quote": "तेरी ख़बर नहीं आती,\nफिर भी दुआ रोज़ जाती है।",
+    "visual": "a figure watching a train disappear into the distance"
+  },
+  {
+    "song": "Kabira",
+    "mood": "heartbreak",
+    "quote": "कुछ लोग सफ़र में मिलते,\nमंज़िल पर साथ नहीं रहते।",
+    "visual": "a wilted flower pressed inside a diary"
+  },
+  {
+    "song": "Tadap Tadap",
+    "mood": "heartbreak",
+    "quote": "तेरी कमी का मौसम,\nजाने कितनी शामें रहा।",
+    "visual": "a dim street reflected in a rain-soaked window"
+  },
+  {
+    "song": "Muskurane",
+    "mood": "heartbreak",
+    "quote": "हँसी लौट आई है,\nबस आँखों को वक़्त चाहिए।",
+    "visual": "a lone figure on an empty railway platform at dusk"
+  },
+  {
+    "song": "Tujhe Kitna Chahne Lage",
+    "mood": "heartbreak",
+    "quote": "दिल ने बहुत चाहा,\nहक़ जताना नहीं सीखा।",
+    "visual": "rain tracing a window beside an unopened letter"
+  },
+  {
+    "song": "Bhula Dena",
+    "mood": "heartbreak",
+    "quote": "तेरी याद को जाने दिया,\nदिल से बेअदबी किए बिना।",
+    "visual": "a quiet room with one chair and fading afternoon light"
+  },
+  {
+    "song": "Chhod Diya",
+    "mood": "heartbreak",
+    "quote": "दरवाज़ा खुला रखा,\nमगर लौटने की आस बंद की।",
+    "visual": "a lone figure walking past a closed flower shop"
+  },
+  {
+    "song": "Judaai",
+    "mood": "heartbreak",
+    "quote": "दूरी ने इतना सिखाया,\nहर पास होना अपना नहीं।",
+    "visual": "a paper boat drifting beneath a gray bridge"
+  },
+  {
+    "song": "Tanhayee",
+    "mood": "heartbreak",
+    "quote": "भीड़ में भी आजकल,\nतेरी कमी सुनाई देती है।",
+    "visual": "an empty café table with two cups, one untouched"
+  },
+  {
+    "song": "Koi Fariyaad",
+    "mood": "heartbreak",
+    "quote": "दर्द ने दस्तक दी,\nमैंने चुप रहकर दर खोला।",
+    "visual": "a solitary walk through a misty garden after rain"
+  },
+  {
+    "song": "Phir Kabhi",
+    "mood": "heartbreak",
+    "quote": "फिर कभी कहकर तुम गए,\nमैं आज तक वहीं ठहरा हूँ।",
+    "visual": "a figure watching a train disappear into the distance"
+  },
+  {
+    "song": "Bulleya",
+    "mood": "heartbreak",
+    "quote": "तेरे रास्ते की धूल भी,\nअब मेरी मंज़िल नहीं।",
+    "visual": "a wilted flower pressed inside a diary"
+  },
+  {
+    "song": "Hasi Ban Gaye",
+    "mood": "heartbreak",
+    "quote": "तेरी हँसी याद आती है,\nअब आँसू धीरे आते हैं।",
+    "visual": "a dim street reflected in a rain-soaked window"
+  },
+  {
+    "song": "Roke Na Ruke Naina",
+    "mood": "heartbreak",
+    "quote": "आँखों ने रोकना चाहा,\nयादें फिर भी बह चलीं।",
+    "visual": "a lone figure on an empty railway platform at dusk"
+  },
+  {
+    "song": "Kabhi Jo Baadal Barse",
+    "mood": "heartbreak",
+    "quote": "बादल लौट गए,\nतेरी आवाज़ नहीं लौटी।",
+    "visual": "rain tracing a window beside an unopened letter"
+  },
+  {
+    "song": "Mann Bharrya",
+    "mood": "heartbreak",
+    "quote": "दिल भर गया था,\nमगर कहना देर से आया।",
+    "visual": "a quiet room with one chair and fading afternoon light"
+  },
+  {
+    "song": "Filhall",
+    "mood": "heartbreak",
+    "quote": "अभी भी नाम तेरा,\nदुआ में आ ही जाता है।",
+    "visual": "a lone figure walking past a closed flower shop"
+  },
+  {
+    "song": "Aadat",
+    "mood": "heartbreak",
+    "quote": "तेरी आदत छूटी,\nतो खुद से मुलाक़ात हुई।",
+    "visual": "a paper boat drifting beneath a gray bridge"
+  },
+  {
+    "song": "Bewafa Sanam",
+    "mood": "bewafa",
+    "quote": "वफ़ा की राह पर चलकर,\nतेरी मंज़िल कोई और निकली।",
+    "visual": "a lone figure beneath a broken streetlamp at night"
+  },
+  {
+    "song": "Pachtaoge",
+    "mood": "bewafa",
+    "quote": "तुम्हें पछतावा हो न हो,\nमैंने खुद को बचा लिया।",
+    "visual": "a torn letter on a wet stone bench"
+  },
+  {
+    "song": "Dil Tod Ke",
+    "mood": "bewafa",
+    "quote": "दिल तोड़ा तुमने,\nमगर बिखरना मैंने नहीं चुना।",
+    "visual": "a shadow fading at the end of a narrow lane"
+  },
+  {
+    "song": "Bewafa Tera Masoom Chehra",
+    "mood": "bewafa",
+    "quote": "मासूम चेहरे के पीछे,\nकितने मौसम बदलते देखे।",
+    "visual": "an empty room with an open door and windblown curtains"
+  },
+  {
+    "song": "Dhokha",
+    "mood": "bewafa",
+    "quote": "तेरी बातों पर यक़ीन था,\nइसीलिए सच देर से दिखा।",
+    "visual": "a single rose left beneath a cold window"
+  },
+  {
+    "song": "Zaroori Tha",
+    "mood": "bewafa",
+    "quote": "तेरा जाना ज़रूरी था,\nमेरा संभलना भी ज़रूरी।",
+    "visual": "a figure turning away from a distant city light"
+  },
+  {
+    "song": "Rula Ke Gaya Ishq",
+    "mood": "bewafa",
+    "quote": "वादा बदल गया,\nमगर मेरी नीयत साफ़ रही।",
+    "visual": "a cracked mirror catching a pale dawn"
+  },
+  {
+    "song": "Teri Gali",
+    "mood": "bewafa",
+    "quote": "तेरी गली से गुज़रकर,\nअब मैं खुद तक लौटता हूँ।",
+    "visual": "a quiet bridge where one person walks away"
+  },
+  {
+    "song": "Asal Mein",
+    "mood": "bewafa",
+    "quote": "असल में तुम नहीं,\nतुम्हारा ख़याल छोड़ना था।",
+    "visual": "fallen petals on a rain-darkened pavement"
+  },
+  {
+    "song": "Bewafa Se Pyaar Kiya",
+    "mood": "bewafa",
+    "quote": "गलती मोहब्बत नहीं थी,\nयक़ीन बस ज़्यादा था।",
+    "visual": "a candle guttering beside a closed diary"
+  },
+  {
+    "song": "Tera Naam",
+    "mood": "bewafa",
+    "quote": "तेरा नाम मिटा दिया,\nअपनी पहचान नहीं।",
+    "visual": "a lone figure beneath a broken streetlamp at night"
+  },
+  {
+    "song": "Bewafa",
+    "mood": "bewafa",
+    "quote": "तेरी वफ़ा का दावा,\nपहली बारिश में धुल गया।",
+    "visual": "a torn letter on a wet stone bench"
+  },
+  {
+    "song": "Mujhe Peene Do",
+    "mood": "bewafa",
+    "quote": "तेरे झूठ से बेहतर,\nख़ामोशी का स्वाद लगा।",
+    "visual": "a shadow fading at the end of a narrow lane"
+  },
+  {
+    "song": "Teri Meri Kahaani",
+    "mood": "bewafa",
+    "quote": "कहानी में तुम बदल गए,\nकिरदार मगर मैं ही रहा।",
+    "visual": "an empty room with an open door and windblown curtains"
+  },
+  {
+    "song": "Jeene Bhi De",
+    "mood": "bewafa",
+    "quote": "तेरी याद को भी,\nअब अपनी जगह दे दी।",
+    "visual": "a single rose left beneath a cold window"
+  },
+  {
+    "song": "Woh Lamhe",
+    "mood": "bewafa",
+    "quote": "वो लम्हे सच थे,\nबस वादा झूठ निकला।",
+    "visual": "a figure turning away from a distant city light"
+  },
+  {
+    "song": "Sach Keh Raha Hai Deewana",
+    "mood": "bewafa",
+    "quote": "दिल ने सच पहले जाना,\nआँखों ने बाद में माना।",
+    "visual": "a cracked mirror catching a pale dawn"
+  },
+  {
+    "song": "Tu Jaane Na",
+    "mood": "bewafa",
+    "quote": "मैंने सब कह दिया,\nतुमने सुनना नहीं चुना।",
+    "visual": "a quiet bridge where one person walks away"
+  },
+  {
+    "song": "Mera Intkam Dekhegi",
+    "mood": "bewafa",
+    "quote": "तेरी तस्वीर उतारी,\nदीवार से नहीं दिल से।",
+    "visual": "fallen petals on a rain-darkened pavement"
+  },
+  {
+    "song": "Agar Tum Na Hote",
+    "mood": "bewafa",
+    "quote": "तुम्हारे बिना भी,\nमैंने अपना साथ निभाया।",
+    "visual": "a candle guttering beside a closed diary"
+  },
+  {
+    "song": "Jiyein Kyun",
+    "mood": "bewafa",
+    "quote": "तेरे बाद भी साँसें,\nअपना रास्ता खोजती रहीं।",
+    "visual": "a lone figure beneath a broken streetlamp at night"
+  },
+  {
+    "song": "Maine Royaan",
+    "mood": "bewafa",
+    "quote": "आँसू थम गए,\nपर भरोसा लौटने में वक़्त लगा।",
+    "visual": "a torn letter on a wet stone bench"
+  },
+  {
+    "song": "Tera Zikr",
+    "mood": "bewafa",
+    "quote": "तेरा ज़िक्र कम किया,\nअपना ख़याल ज़्यादा।",
+    "visual": "a shadow fading at the end of a narrow lane"
+  },
+  {
+    "song": "Kyun Main Jaagoon",
+    "mood": "bewafa",
+    "quote": "रात ने पूछ ही लिया,\nकिसकी राह देखता है दिल।",
+    "visual": "an empty room with an open door and windblown curtains"
+  },
+  {
+    "song": "Mujhe Raat Din",
+    "mood": "bewafa",
+    "quote": "अब तेरी याद से भी,\nमैंने दूरी सीख ली।",
+    "visual": "a single rose left beneath a cold window"
+  }
+]
