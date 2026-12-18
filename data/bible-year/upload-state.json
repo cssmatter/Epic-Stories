@@ -461,5 +461,10 @@
     "youtube_long": {
       "pending": true
     }
+  },
+  "day-027": {
+    "youtube_short": {
+      "pending": true
+    }
   }
 }
