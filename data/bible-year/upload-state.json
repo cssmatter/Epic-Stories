@@ -498,7 +498,9 @@
   },
   "day-029": {
     "youtube_short": {
-      "pending": true
+      "pending": false,
+      "id": "CzJUCn7dc6g",
+      "url": "https://youtu.be/CzJUCn7dc6g"
     }
   }
 }
