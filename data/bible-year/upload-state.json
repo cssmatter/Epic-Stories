@@ -520,7 +520,9 @@
       "url": "https://youtu.be/SlDhJ0l_3JA"
     },
     "youtube_long": {
-      "pending": true
+      "pending": false,
+      "id": "GvGHyBCusrw",
+      "url": "https://youtu.be/GvGHyBCusrw"
     }
   }
 }
