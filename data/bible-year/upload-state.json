@@ -532,7 +532,9 @@
   },
   "day-032": {
     "youtube_short": {
-      "pending": true
+      "pending": false,
+      "id": "a-yoy1Jbf8o",
+      "url": "https://youtu.be/a-yoy1Jbf8o"
     }
   }
 }
