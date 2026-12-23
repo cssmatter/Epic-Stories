@@ -554,7 +554,9 @@
       "url": "https://youtu.be/gj1PqmTjw4s"
     },
     "youtube_long": {
-      "pending": true
+      "pending": false,
+      "id": "u88tVXn588g",
+      "url": "https://youtu.be/u88tVXn588g"
     }
   }
 }
