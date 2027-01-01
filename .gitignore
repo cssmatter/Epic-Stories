@@ -48,6 +48,7 @@ temp/
 # ...BUT allow them in assets folder and data folder
 !assets/**
 !data/**
+assets/bible-daily-art/finished/*.png
 *.txt
 !requirements.txt
 !README.md

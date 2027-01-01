@@ -653,5 +653,22 @@
       "id": "18159172192554447",
       "url": "https://www.instagram.com/reel/DhlceZDhK0R/"
     }
+  },
+  "day-041": {
+    "youtube_short": {
+      "pending": false,
+      "id": "YY7WLT7qklU",
+      "url": "https://youtu.be/YY7WLT7qklU"
+    },
+    "youtube_long": {
+      "pending": false,
+      "id": "mUbtx_lCJtg",
+      "url": "https://youtu.be/mUbtx_lCJtg"
+    },
+    "instagram": {
+      "container_id": "17917577421666693",
+      "id": "18131467126681499",
+      "url": "https://www.instagram.com/reel/DhoC7wNMSV0/"
+    }
   }
 }
